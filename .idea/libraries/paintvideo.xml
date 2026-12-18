@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="paintvideo">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/Visual Programming/paintvideo.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
