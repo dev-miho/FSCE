@@ -8,7 +8,7 @@ public class LabSystem {
     private final Map<String, List<Submission>> rooms = new TreeMap<>();
 
     public void addSubmission(String room, Submission s) {
-        rooms.computeIfAbsent(room, r -> new ArrayList<>()).add(s);
+        rooms.computeIfAbsent(room, _ -> new ArrayList<>()).add(s);
     }
 
     private Stream<Submission> all() {
@@ -90,7 +90,7 @@ public class LabSystem {
 
     // 5
     public Map<String, Integer> countSubmissionsByTask(int numThreads) throws InterruptedException {
-        List<Submission> allSubmissions = all().collect(Collectors.toList());
+        List<Submission> allSubmissions = all().toList();
         int total = allSubmissions.size();
         if (total == 0 || numThreads <= 0) {
             return new TreeMap<>();
@@ -170,5 +170,100 @@ public class LabSystem {
         }
 
         return sharedCounter.get();
+    }
+    public Map<String, Integer> passedStudentsByRoom() throws InterruptedException, ExecutionException {
+        if (rooms.isEmpty()) {
+            return new TreeMap<>();
+        }
+
+        ExecutorService executor = Executors.newFixedThreadPool(rooms.size());
+        Map<String, Future<Integer>> futures = new TreeMap<>();
+
+        try {
+            for (Map.Entry<String, List<Submission>> entry : rooms.entrySet()) {
+                String roomName = entry.getKey();
+                List<Submission> roomSubmissions = entry.getValue();
+
+                Callable<Integer> task = () -> (int) roomSubmissions.stream()
+                        .filter(s -> s.getPoints() >= PASS)
+                        .map(Submission::getStudentId)
+                        .distinct()
+                        .count();
+
+                futures.put(roomName, executor.submit(task));
+            }
+
+            Map<String, Integer> result = new TreeMap<>();
+            for (Map.Entry<String, Future<Integer>> entry : futures.entrySet()) {
+                result.put(entry.getKey(), entry.getValue().get());
+            }
+
+            return result;
+        } finally {
+            executor.shutdown();
+        }
+    }
+    public Statistics collectStatistics(int numThreads){
+        Statistics stats = new Statistics();
+        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+        List<Submission> allSubmissions = all().toList();
+        if (allSubmissions.isEmpty() || numThreads <= 0) {
+            return stats;
+        }
+        try{
+            for  (Submission s : allSubmissions){
+                executor.submit(() -> {stats.record(s);});
+            }
+        }finally {
+            executor.shutdown();
+        }
+        return stats;
+    }
+    public Map<String, String> bestStudentByTask(int numThreads) throws InterruptedException {
+        List<Submission> allSubmissions = all().toList();
+        int total = allSubmissions.size();
+
+        if (total == 0 || numThreads <= 0) {
+            return new TreeMap<>();
+        }
+
+        Map<String, Submission> bestByTask = new ConcurrentHashMap<>();
+        ExecutorService executor = Executors.newFixedThreadPool(numThreads);
+        int chunkSize = (total + numThreads - 1) / numThreads;
+
+        try {
+            for (int i = 0; i < numThreads; i++) {
+                int start = i * chunkSize;
+                if (start >= total) {
+                    break;
+                }
+                int end = Math.min(start + chunkSize, total);
+                List<Submission> part = allSubmissions.subList(start, end);
+
+                executor.submit(() -> {
+                    for (Submission s : part) {
+                        bestByTask.merge(s.getTask(), s, (existing, candidate) -> {
+                            if (candidate.getPoints() > existing.getPoints()) {
+                                return candidate;
+                            }
+                            if (candidate.getPoints() == existing.getPoints()
+                                    && candidate.getStudentId().compareTo(existing.getStudentId()) < 0) {
+                                return candidate;
+                            }
+                            return existing;
+                        });
+                    }
+                });
+            }
+        } finally {
+            executor.shutdown();
+        }
+
+        Map<String, String> result = new TreeMap<>();
+        for (Map.Entry<String, Submission> entry : bestByTask.entrySet()) {
+            result.put(entry.getKey(), entry.getValue().getStudentId());
+        }
+
+        return result;
     }
 }
