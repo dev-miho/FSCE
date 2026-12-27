@@ -1,0 +1,103 @@
+/* Material Space Theme for marimo */
+:root,
+.dark {
+  /* Основни бои на интерфејсот */
+  --background: #1b2240;
+  --foreground: #c3cee3;
+
+  --card: #292f4d;
+  --card-foreground: #c3cee3;
+
+  --popover: #292f4d;
+  --popover-foreground: #c3cee3;
+
+  --primary: #ad9bf6;
+  --primary-foreground: #1b2240;
+
+  --secondary: #303c6a;
+  --secondary-foreground: #c3cee3;
+
+  --muted: #383f56;
+  --muted-foreground: #959daa;
+
+  --accent: #303c6a;
+  --accent-foreground: #c3cee3;
+
+  --destructive: #ff5370;
+  --destructive-foreground: #efeff1;
+
+  --border: #313852;
+  --input: #474c63;
+  --ring: #ad9bf6;
+
+  /* Статусни бои */
+  --success: #c3e88d;
+  --warning: #ffcb6b;
+  --error: #ff5370;
+  --info: #82aaff;
+}
+
+/* Главна позадина */
+body,
+#App,
+.marimo-bg {
+  background-color: #1b2240 !important;
+  color: #c3cee3 !important;
+}
+
+/* Ќелии и едитор (CodeMirror) */
+.cm-editor,
+.cm-scroller {
+  background-color: #1b2240 !important;
+  color: #c3cee3 !important;
+}
+
+.cm-gutters {
+  background-color: #1b2240 !important;
+  color: #959daa !important;
+  border-right: 1px solid #313852 !important;
+}
+
+.cm-activeLine {
+  background-color: #383f56 !important;
+}
+
+.cm-activeLineGutter {
+  background-color: #383f56 !important;
+  color: #ffc18f !important;
+}
+
+.cm-selectionBackground,
+.cm-content ::selection {
+  background-color: #303c6a !important;
+}
+
+.cm-cursor {
+  border-left-color: #ad9bf6 !important;
+}
+
+/* Syntax Highlighting (CodeMirror) */
+.ͼb, .cm-keyword { color: #c792ea !important; font-style: italic; }      /* keyword */
+.ͼc, .cm-atom, .cm-bool { color: #f78c6c !important; font-style: italic; } /* boolean */
+.ͼd, .cm-number { color: #f78c6c !important; }                           /* number */
+.ͼe, .cm-string { color: #c3e88d !important; }                           /* string */
+.ͼf, .cm-string-2 { color: #89ddff !important; }                         /* escape / regex */
+.ͼg, .cm-variable { color: #eeffe3 !important; }                         /* variable */
+.ͼh, .cm-variable-2, .cm-def { color: #82aaff !important; }              /* function */
+.ͼi, .cm-type, .cm-class { color: #ffcb6b !important; }                  /* type / class */
+.ͼj, .cm-property { color: #eeffff !important; }                         /* property */
+.ͼk, .cm-operator, .cm-punctuation { color: #89ddff !important; }        /* operator / punctuation */
+.ͼl, .cm-comment { color: #959daa !important; font-style: italic; }      /* comment */
+.ͼm, .cm-meta { color: #c792ea !important; }                             /* attribute / decorator */
+
+/* Scrollbar */
+::-webkit-scrollbar-track {
+  background: #1b2240;
+}
+::-webkit-scrollbar-thumb {
+  background: #ad9bf680;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ad9bf6c0;
+}[cite: 1]

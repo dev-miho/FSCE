@@ -3,7 +3,9 @@
   <component name="NewModuleRootManager">
     <content url="file://$MODULE_DIR$/Data Science">
       <sourceFolder url="file://$MODULE_DIR$/Data Science/src" />
+      <excludeFolder url="file://$MODULE_DIR$/Data Science/.venv" />
     </content>
+    <orderEntry type="jdk" jdkName="\\wsl.localhost\Ubuntu\home\devmiho\FSCE\Data Science\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>

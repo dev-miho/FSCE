@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/Advanced Programming/Exam tasks/Exam tasks.iml" filepath="$PROJECT_DIR$/Advanced Programming/Exam tasks/Exam tasks.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/FSCE.iml" filepath="$PROJECT_DIR$/.idea/FSCE.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/i2ds.iml" filepath="$PROJECT_DIR$/.idea/i2ds.iml" />
       <module fileurl="file://$PROJECT_DIR$/Advanced Programming/labs/labs.iml" filepath="$PROJECT_DIR$/Advanced Programming/labs/labs.iml" />
     </modules>
   </component>

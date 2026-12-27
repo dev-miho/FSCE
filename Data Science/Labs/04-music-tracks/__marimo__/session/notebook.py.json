@@ -1,0 +1,167 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "a0bcbd47da58c575f3fe2cbacae7f5ff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"laboratory-exercise-4-music-tracks\">Laboratory Exercise 4: Music Tracks</h1>\n<span class=\"paragraph\">A streaming service wants to suggest a genre for uploaded tracks from audio descriptors, so that its editors start from a sensible label. Each row is one synthetic track, and the class is rock, electronic, jazz, or classical. The classes are not equally common, and none of the measurements separates them on its own.</span>\n<span class=\"paragraph\">The file <code>data/tracks.csv</code> contains the following columns.</span>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Meaning</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>track_id</code></td>\n<td>This identifier distinguishes tracks. Exclude it from the predictors.</td>\n</tr>\n<tr>\n<td><code>tempo_bpm</code></td>\n<td>This is the estimated tempo in beats per minute.</td>\n</tr>\n<tr>\n<td><code>loudness_db</code></td>\n<td>This is the mean loudness in decibels relative to full scale.</td>\n</tr>\n<tr>\n<td><code>spectral_centroid_hz</code></td>\n<td>This is the centre of mass of the spectrum in hertz. A blank cell means the analysis did not finish.</td>\n</tr>\n<tr>\n<td><code>dynamic_range_db</code></td>\n<td>This is the difference between loud and quiet passages in decibels.</td>\n</tr>\n<tr>\n<td><code>vocal_share</code></td>\n<td>This is the share of the track in which a voice is detected.</td>\n</tr>\n<tr>\n<td><code>duration_s</code></td>\n<td>This is the duration of the track in seconds.</td>\n</tr>\n<tr>\n<td><code>energy</code></td>\n<td>This is a perceptual energy score between 0 and 1.</td>\n</tr>\n<tr>\n<td><code>track_number</code></td>\n<td>This is the position of the track on its release.</td>\n</tr>\n<tr>\n<td><code>release_format</code></td>\n<td>The track was released on an album, as a single, or on a compilation.</td>\n</tr>\n<tr>\n<td><code>genre</code></td>\n<td>This is the class to predict.</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Complete Tasks 1 to 5 before the laboratory session. Keep the code and the tables or plots you use to support your answers in your notebook, since you will consult it during the quiz.</span>\n<span class=\"paragraph\">Use seed 2026 for every random step, as the task text states. Run on the CPU with one thread, so that your results match those the quiz expects as closely as possible.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "ae7547cc4d82972b5db59e7c7400fc48",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"setup\">Setup</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "9bdc6e5e9ab18011e64980e99b6110e3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"task-1-prepare-the-data-and-set-baselines\">Task 1: Prepare the Data and Set Baselines</h2>\n<span class=\"paragraph\">Report the number and share of rows in each class and the number of missing values in <code>spectral_centroid_hz</code>. Explain why <code>track_id</code> does not enter the model. Hold out 30% of the rows as a stratified split with seed 2026, then divide the held-out rows equally into validation and test rows with a second stratified split with seed 2026. Report the row count of each part. Keep the test rows aside until Task 5.</span>\n<span class=\"paragraph\">Prepare the predictors with steps fitted on the training rows only. Fill each missing numerical value with the training median, standardize the numerical columns, and one-hot encode <code>release_format</code>, encoding an unseen category as zeros. Number the classes from 0 in alphabetical order. Store the predictors as 32-bit floating-point tensors and the class numbers as 64-bit integer tensors, and report the shape and type of both training tensors.</span>\n<span class=\"paragraph\">Score a majority-class baseline and a logistic regression with at most 2,000 iterations, both fitted on the prepared training rows, on the validation rows. Report accuracy and macro F1 for each.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "3a94c40d8c7cff062021b80abb825ebf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"task-2-write-the-training-loop-and-train-a-network\">Task 2: Write the Training Loop and Train a Network</h2>\n<h3 id=\"21-batches-and-the-network\">2.1 Batches and the Network</h3>\n<span class=\"paragraph\">Write a dataset class that returns one row of predictors and its class number by index. Build a training loader that draws batches of 64 rows shuffled by its own generator seeded with 2026, and a validation loader that reads batches of 256 rows in order.</span>\n<span class=\"paragraph\">Define the network as a module with two hidden layers of 32 and 32 units, each followed by ReLU, and an output layer with one raw score per class. Seed PyTorch with 2026 immediately before creating the network, and report its number of trainable parameters.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "a5a4bc1ef28be268d2be27114ff91732",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"22-train-with-early-stopping\">2.2 Train With Early Stopping</h3>\n<span class=\"paragraph\">Write the training loop by hand. For each batch, compute the forward pass and the loss, clear the gradients, run the backward pass, and take an optimizer step. Evaluate in evaluation mode without recording gradients, and average every loss over rows rather than over batches.</span>\n<span class=\"paragraph\">Train the network from Task 2.1 with cross-entropy loss and Adam with learning rate 0.001 for at most 150 epochs. Create the training loader once and reuse it in every epoch. After each epoch, compute the loss and accuracy over all training rows and over all validation rows. Stop when the validation loss has not improved by more than 0.0001 for 15 consecutive epochs, and restore the weights from the epoch with the lowest validation loss.</span>\n<span class=\"paragraph\">Report the restored epoch, the number of epochs trained, and the validation loss, accuracy, and macro F1 of the restored network. Plot the training and validation curves of the loss and of the accuracy.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "881947666c664652f9066ed35de6dd57",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"task-3-compare-hidden-activations\">Task 3: Compare Hidden Activations</h2>\n<span class=\"paragraph\">Train the network from Task 2 three times with Adam with learning rate 0.001, using ReLU, tanh, and sigmoid after both hidden layers. Seed PyTorch with 2026 immediately before creating each network, so that every run starts from the same weights, and give every run a new training loader built as in Task 2, so that every run sees the same batches. Train each run for 40 epochs without early stopping. Report the lowest validation loss of each run and the epoch at which it occurs, and plot the training and validation loss curves of the runs together. Explain why the activation changes how fast the network learns.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "835b25824e232dcb0062b15ff1a1ada2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"task-4-diagnose-capacity-and-regularize\">Task 4: Diagnose Capacity and Regularize</h2>\n<span class=\"paragraph\">Train three more networks, seeding PyTorch with 2026 immediately before creating each one and giving each a new training loader with batches of 64 rows shuffled as in Task 2. Train none of them with early stopping.</span>\n<ul>\n<li>The small network has one hidden layer of 2 units with ReLU. Train it on all training rows with Adam with learning rate 0.01 for 100 epochs.</li>\n<li>The large network has two hidden layers of 128 units, each followed by ReLU. Draw a stratified subset of 300 training rows with seed 2026 from the positions of the training rows, and train the network on that subset with Adam with learning rate 0.003 for 200 epochs.</li>\n<li>The regularized network is the large network with dropout with probability 0.5 after each hidden ReLU. Train it on the same subset with AdamW with learning rate 0.003 and weight decay 0.1 for 200 epochs.</li>\n</ul>\n<span class=\"paragraph\">Compute each training loss over the rows that network trains on, and each validation loss over all validation rows. For each network, report the final training loss, the final validation loss, and the lowest validation loss with its epoch. Plot the three pairs of curves and diagnose each network.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "61850eec03ab95f4b0a26ee1f797a202",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"task-5-save-the-weights-and-evaluate-on-the-test-rows\">Task 5: Save the Weights and Evaluate on the Test Rows</h2>\n<span class=\"paragraph\">Save the weights of the network from Task 2 to a file in a temporary directory, load them into a newly created network of the same architecture, and confirm that both networks give identical raw scores on the validation rows. State what else a file would have to hold to resume training rather than only to predict.</span>\n<span class=\"paragraph\">Then score the majority baseline, the logistic regression, and the restored network once on the test rows, reporting accuracy and macro F1 for each. Show the confusion matrix of the network with each row normalized by the true class. Report the recall of the rarest class and the class it is most often mistaken for. Finally, convert the network's raw scores for the first test row into class probabilities and report them.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
